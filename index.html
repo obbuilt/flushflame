@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Flush Flame</title>
+<meta name="description" content="Flush Flame is an online store for long, built-in electric fireplaces. Opening in 2027. Plan your size and get in touch.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23561824'/%3E%3Crect x='4' y='12' width='24' height='9' fill='%231c070c'/%3E%3Cpath d='M5 21q3-7 5-3 2-6 5-1 3-7 6 0 2-5 6 4z' fill='%23ff8a2b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--wall:#561824;--deep:#2b0a12;--blush:#f9e3e1;--paper:#fff8f7;--ink:#2b0a12;--fire:#ff8a2b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-stretch:125%;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,42px)}
+p{margin:0;max-width:62ch}
+a{color:inherit;text-underline-offset:.2em}
+.in{width:min(1160px,100% - 40px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;background:var(--fire);color:var(--deep);font-weight:600;text-decoration:none}
+.btn:hover{background:#ffa152}
+:focus-visible{outline:3px solid var(--fire);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{background:linear-gradient(#64202d,var(--wall) 45%,#4b1420);color:var(--blush)}
+.nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 24px;padding-block:14px}
+.nav b{font-stretch:125%;font-size:20px}
+.nav div{display:flex;gap:22px}
+.nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.nav div a:hover{text-decoration:underline}
+.say{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px 56px;align-items:end;padding-block:clamp(28px,6vw,72px) clamp(32px,5vw,56px)}
+.say h1{font-size:clamp(34px,5vw,56px)}
+.say p{font-size:18px;margin-bottom:22px}
+.slot{position:relative;height:clamp(170px,25vw,300px);background:#160408;box-shadow:inset 0 14px 26px #000c,inset 0 -3px 0 #7d3341;overflow:hidden}
+.slot canvas{position:absolute;inset:0;width:100%;height:100%;filter:blur(3px) saturate(1.1)}
+.slot i{position:absolute;inset:auto 0 0;height:15px;background:repeating-linear-gradient(94deg,#3a0d0a 0 13px,#ff9a45 13px 17px,#8a2a12 17px 30px,#26080a 30px 39px)}
+.sill{height:clamp(44px,7vw,90px);background:linear-gradient(#a3432b66,#56182400)}
+@media(max-width:760px){.say{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="hero">
+  <nav class="in nav" aria-label="Main"><a href="#top"><b>Flush Flame</b></a><div><a href="#size">Plan a size</a><a href="#wall">Your wall</a><a href="#contact">Contact</a></div></nav>
+  <div class="in say" id="top">
+    <h1>Electric fireplaces built into the wall</h1>
+    <div><p>Flush Flame is a new online store for long, low electric fireplaces that sit level with the wall around them. We open in 2027.</p>
+    <a class="btn" href="mailto:sales@flushflame.com">Email sales@flushflame.com</a></div>
+  </div>
+  <div class="slot" role="img" aria-label="A long, low fire burning in a recess across the wall"><canvas id="fire"></canvas><i></i></div>
+  <div class="sill"></div>
+</header>
+
+<main>
+<style>
+.size{padding-block:clamp(52px,8vw,96px)}
+.size .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 56px;align-items:end;margin-bottom:30px}
+.room{position:relative;background:#eccfcb;border-bottom:16px solid #b98a78;overflow:hidden}
+.room .tv,.room .fp{position:absolute;left:50%;transform:translateX(-50%);transition:width .25s}
+.room .tv{background:#241a1c}
+.room .fp{background:linear-gradient(#160408 20%,#a3320f 62%,#ff9a45 90%,#ffd08a);outline:2px solid #160408}
+.room span{position:absolute;left:50%;transform:translateX(-50%);font-size:15px;white-space:nowrap}
+.ctl{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) auto;gap:20px 40px;align-items:end;padding-top:22px}
+.ctl label,.ctl legend{font-weight:600;padding:0}
+.ctl fieldset{border:0;margin:0;padding:0}
+.ctl input[type=range]{width:100%;height:44px;accent-color:var(--wall);display:block}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.pick label{position:relative;font-weight:400}
+.pick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick span{display:grid;place-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--wall)}
+.pick input:checked+span{background:var(--wall);color:#fff}
+.pick input:focus-visible+span{outline:3px solid var(--fire);outline-offset:2px}
+.tvc{display:flex;gap:10px;align-items:center;min-height:44px}
+.tvc input{width:22px;height:22px;accent-color:var(--wall)}
+#out{margin-top:20px;font-size:19px;min-height:3.2em}
+@media(max-width:760px){.size .top,.ctl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="size" id="size"><div class="in">
+  <div class="top"><h2>See the size on your wall</h2><p>Set your wall width and try a fireplace. Everything is drawn to scale on a wall 8 feet high.</p></div>
+  <div class="room" id="room"><div class="tv" id="tv"></div><div class="fp" id="fp"></div><span id="cap"></span></div>
+  <div class="ctl">
+    <div><label for="ww">Wall width: <span id="wv">14 ft</span></label><input type="range" id="ww" min="8" max="22" step="0.5" value="14"></div>
+    <fieldset><legend>Fireplace width</legend><div class="pick">
+      <label><input type="radio" name="fw" id="f50" value="50"><span>50 in</span></label>
+      <label><input type="radio" name="fw" id="f60" value="60"><span>60 in</span></label>
+      <label><input type="radio" name="fw" id="f72" value="72" checked><span>72 in</span></label>
+      <label><input type="radio" name="fw" id="f84" value="84"><span>84 in</span></label>
+    </div></fieldset>
+    <label class="tvc"><input type="checkbox" id="tvon" checked>65 in TV above</label>
+  </div>
+  <p id="out" aria-live="polite"></p>
+</div></section>
+
+<style>
+.wall{background:var(--blush);padding-block:clamp(52px,8vw,96px)}
+.wall h2{max-width:18ch;margin-bottom:34px}
+.wall dl{margin:0}
+.wall dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:6px 56px;padding-block:22px;border-top:1.5px solid #56182455}
+.wall dt{font-stretch:125%;font-weight:600;font-size:21px;line-height:1.25}
+.wall dd{margin:0;max-width:64ch}
+.wall .note{margin-top:22px;font-size:15px}
+@media(max-width:760px){.wall dl div{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="wall" id="wall"><div class="in">
+  <h2>What to check before you open up the wall</h2>
+  <dl>
+    <div><dt>Depth</dt><dd>A recessed unit needs room behind the drywall. Compare the depth in the installation manual with your stud depth. If the wall is too shallow, a framed bump-out can make the space.</dd></div>
+    <div><dt>Power</dt><dd>Many models run on a standard 120-volt supply. A 1,500-watt heater draws 12.5 amps, so ask your electrician whether it should have its own circuit.</dd></div>
+    <div><dt>Heat</dt><dd>1,500 watts gives about 5,100 BTU an hour. That takes the chill off a room, but it won't replace your heating system. On most models the flame also runs with the heat off.</dd></div>
+    <div><dt>Venting</dt><dd>Electric fireplaces don't burn fuel, so there's no chimney, flue or gas line to run. That lets you put one on an interior wall.</dd></div>
+    <div><dt>TV above</dt><dd>Check where the warm air comes out and how much clearance the manual asks for before you fix the TV height.</dd></div>
+  </dl>
+  <p class="note">This is general guidance. Follow the manufacturer's manual and your local electrical and building codes.</p>
+</div></section>
+</main>
+
+<style>
+.end{background:var(--deep);color:var(--blush);padding-block:clamp(52px,8vw,88px) 28px}
+.end .go{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px 56px;align-items:end}
+.end p{margin-bottom:22px}
+.end small{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;font-size:15px;margin-top:64px;padding-top:20px;border-top:1px solid #f9e3e144}
+@media(max-width:760px){.end .go{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer class="end" id="contact"><div class="in">
+  <div class="go"><h2>Planning a fireplace wall for 2027?</h2><div><p>Tell us your wall width and what you'd like to put on it. We'll also let you know when the store opens.</p><a class="btn" href="mailto:sales@flushflame.com">Email sales@flushflame.com</a></div></div>
+  <small><span>Flush Flame, Colorado</span><span>Store opening in 2027</span></small>
+</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+// Size planner, all drawn in inches to one scale
+const draw=()=>{
+  const ft=+$('ww').value,w=ft*12,f=+document.querySelector('[name=fw]:checked').value,on=$('tvon').checked;
+  const room=$('room'),s=room.clientWidth/w,H=96;
+  room.style.height=H*s+16+'px';
+  const put=(e,W,h,b)=>{e.style.width=W*s+'px';e.style.height=h*s+'px';e.style.bottom=b*s+'px'};
+  put($('fp'),f,16,20);put($('tv'),57,32.5,48);$('tv').hidden=!on;$('tv').style.display=on?'':'none';
+  $('cap').textContent=f+' in fireplace';$('cap').style.bottom=Math.max(2,9*s-10)+'px';
+  $('wv').textContent=ft+' ft';
+  const p=Math.round(f/w*100);
+  let t=`A ${f} in fireplace fills ${p}% of a ${ft} ft wall. `;
+  t+=p>85?'That leaves very little wall on each side, so try a smaller size.':p>=45?'It will be the main feature of the wall.':p>=30?'It leaves room for shelves or cabinets on each side.':'It may look small on its own, so consider a longer one.';
+  if(on&&f<57)t+=' The TV is wider than the fireplace; most people prefer it the other way round.';
+  $('out').textContent=t;
+};
+for(const e of document.querySelectorAll('.ctl input'))e.addEventListener('input',draw);
+const roomWatch=new ResizeObserver(draw);roomWatch.observe($('room').parentElement);draw();
+
+// Fire: small heat grid, scaled up and softened
+const c=$('fire'),x=c.getContext('2d'),W=c.width=220,Hh=c.height=52,h=new Float32Array(W*Hh),im=x.createImageData(W,Hh);
+let n=0;
+const step=()=>{
+  n++;
+  for(let i=0;i<W;i++){const v=.62+.2*Math.sin(i*.19+n*.05)+.16*Math.sin(i*.071-n*.034)+.12*Math.sin(i*.47+n*.09);h[(Hh-1)*W+i]=Math.min(1,Math.max(.2,v+Math.random()*.25))}
+  for(let y=0;y<Hh-1;y++)for(let i=0;i<W;i++){
+    const d=(Math.random()*3|0)-1,j=Math.min(W-1,Math.max(0,i+d)),b=(y+1)*W;
+    h[y*W+i]=Math.max(0,(h[b+j]*2+h[b+i]+h[b+Math.min(W-1,i+1)])/4-Math.random()*.045);
+  }
+};
+const paint=()=>{
+  for(let k=0;k<h.length;k++){const v=h[k],o=k*4;im.data[o]=Math.min(255,v*480);im.data[o+1]=Math.min(235,Math.max(0,v-.2)*300);im.data[o+2]=Math.min(150,Math.max(0,v-.66)*420);im.data[o+3]=Math.min(255,v*620)}
+  x.putImageData(im,0,0);
+};
+for(let k=0;k<90;k++)step();paint();
+let seen=true,last=0;
+const fireWatch=new IntersectionObserver(e=>{seen=e[0].isIntersecting});fireWatch.observe(c);
+const loop=t=>{if(seen&&t-last>42){last=t;step();paint()}requestAnimationFrame(loop)};
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
